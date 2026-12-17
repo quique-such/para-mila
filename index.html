@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mila, esto es para ti</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Súbele el volumen y ábrelo.">
+<meta name="theme-color" content="#6b0f22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mila, esto es para ti">
+<meta property="og:description" content="Súbele el volumen y ábrelo.">
+<meta property="og:url" content="https://quique-such.github.io/para-mila/">
+<meta property="og:image" content="https://quique-such.github.io/para-mila/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='10' width='26' height='20' rx='3' fill='%236b0f22'/><path d='M13 10h6v20h-6z' fill='%23ffb938'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#6b0f22;--noche:#4a0917;--rosa:#ffd9d1;--oro:#ffb938;--verde:#1f7a74;--tinta:#3b0712}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--vino);color:#fff;font:700 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.grande{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+
+/* 1. El paquete */
+#regalo{position:fixed;inset:0;z-index:5;width:100%;border:0;padding:24px;background:radial-gradient(circle at 50% 55%,#a81c38,var(--vino) 68%);color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+#regalo .grande{font-size:clamp(44px,13vw,68px);display:block}
+#regalo p{margin:0;font-size:20px}
+#regalo svg{width:min(76vw,46vh,360px);overflow:visible}
+.caja{animation:tiembla 2.4s infinite;transform-origin:50% 100%;transform-box:fill-box}
+.tapa{transition:transform .7s cubic-bezier(.3,0,.6,1),opacity .7s}
+.abriendo .caja{animation:tiembla .35s infinite}
+.abriendo .tapa{transform:translate(60px,-420px) rotate(50deg);opacity:0}
+.toca{background:var(--oro);color:var(--tinta);border-radius:99px;padding:12px 26px;font-weight:800;font-size:20px;animation:late 1.2s infinite}
+
+/* 2 y 3 */
+main{width:min(100%,600px);margin:auto;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#tele{padding:20px 16px 8px;order:0}
+.s1 #tele{position:absolute;opacity:0;width:min(100%,600px)}
+.mueble{background:#8c4a22;border-radius:22px;padding:12px 12px 8px;box-shadow:inset 0 -8px 0 #6d3515}
+.pantalla{background:#120206;border-radius:12px;overflow:hidden;aspect-ratio:16/9;min-height:200px;width:100%}
+.pantalla iframe,.pantalla>div{display:block;width:100%;height:100%;border:0}
+.mueble p{margin:6px 4px 2px;font-size:14px;color:#ffe3c4}
+#aviso{margin:0 0 12px;background:var(--oro);color:var(--tinta);border-radius:14px;padding:10px 14px;text-align:center;font-weight:800}
+#aviso a{color:inherit}
+
+#analisis{padding:8px 20px 24px;flex:1;text-align:center}
+#dato{min-height:118px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:20px;line-height:1.25;text-wrap:balance}
+#dato b{font:400 40px/1.05 "Lilita One",sans-serif;color:var(--oro)}
+#dato>*{animation:entra .4s}
+#medidor{max-width:230px;margin:4px auto 0}
+#aguja{transform-origin:150px 150px;transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
+#porcentaje{font-size:34px;font-variant-numeric:tabular-nums}
+.s2.alarma main{animation:sacude .12s infinite}
+.s2.alarma{background:#c01f2f}
+
+#final{order:1}
+#titular{text-align:center;padding:34px 18px 22px}
+#titular h1{font-size:clamp(46px,14vw,74px);color:var(--oro)}
+#titular p{margin:10px 0 0;font-size:20px;text-wrap:balance}
+#mensaje{background:var(--rosa);color:var(--tinta);padding:36px 24px;text-align:center}
+#mensaje h2{font-size:38px;color:var(--vino)}
+#mensaje p{font-size:20px;margin:10px 0 0}
+.s3 #tele{order:2;background:var(--rosa);padding-bottom:36px}
+.s3.muda #tele{order:0;background:none;padding-bottom:20px}
+#plan{order:3;background:var(--verde);padding:38px 24px}
+#plan h2,#cita h2{font-size:32px}
+#plan ul{list-style:none;margin:16px 0 0;padding:0}
+#plan li{padding:12px 0;border-top:2px solid #43958f;font-size:18px}
+#cita{order:4;padding:40px 24px}
+#cita p{margin:12px 0 0}
+.boton{display:block;margin:22px 0 4px;background:var(--oro);color:var(--tinta);text-align:center;text-decoration:none;border-radius:16px;padding:17px;font-weight:800;font-size:20px}
+#vale{order:5;padding:0 16px 40px}
+.ticket{background:#fff3d6;color:var(--tinta);padding:30px 24px 26px;text-align:center;border-radius:18px;transform:rotate(-1.5deg);-webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.ticket h2{font-size:32px;color:var(--vino)}
+.ticket p{margin:12px 0 0}
+.ticket .firma{font:400 26px "Lilita One",sans-serif;color:var(--verde)}
+#otra{order:6;margin:0 auto 44px;background:none;border:2px solid #b4586a;color:#fff;border-radius:99px;font:inherit;padding:12px 24px;cursor:pointer}
+.s1 #analisis,.s3 #analisis,body:not(.s3) .solo3{display:none}
+
+@keyframes tiembla{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-4deg) translateY(-6px)}70%,80%,90%{transform:rotate(4deg)}}
+@keyframes late{50%{transform:scale(1.07)}}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+@keyframes sacude{0%{transform:translate(4px,-3px)}50%{transform:translate(-5px,3px)}100%{transform:translate(3px,4px)}}
+
+/* Mamá en el spa */
+#dibujo *{transform-box:fill-box}
+#cabeza{animation:mece 1.62s ease-in-out infinite alternate;transform-origin:50% 100%}
+.mano{animation:frota .4s ease-in-out infinite alternate}
+.mano.d{animation-direction:alternate-reverse}
+#agua path{stroke-dasharray:5 13;animation:cae .5s linear infinite}
+#gato{animation:respira 1.62s ease-in-out infinite alternate;transform-origin:50% 100%}
+#cola{animation:cola 1.62s ease-in-out infinite alternate;transform-origin:0% 100%}
+.pompa{animation:sube 4s linear infinite}
+.zz{animation:sube 3.2s linear infinite}
+@keyframes mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes frota{from{transform:translate(-7px,5px)}to{transform:translate(7px,-6px)}}
+@keyframes cae{to{stroke-dashoffset:-18}}
+@keyframes respira{to{transform:scaleY(1.05)}}
+@keyframes cola{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes sube{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(14px,-110px)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="s1 muda">
+<canvas id="confeti" aria-hidden="true"></canvas>
+
+<button id="regalo" type="button">
+  <span class="grande">¡Mila!</span>
+  <p>Ha llegado algo para ti</p>
+  <svg viewBox="0 0 300 290" aria-hidden="true">
+    <ellipse cx="150" cy="280" rx="130" ry="9" fill="#4a0917"/>
+    <g class="caja">
+      <rect x="35" y="120" width="230" height="160" rx="8" fill="#ffd9d1"/>
+      <path d="M190 120h67a8 8 0 0 1 8 8v144a8 8 0 0 1-8 8h-67z" fill="#f5b5aa"/>
+      <path d="M128 120h44v160h-44z" fill="#ffb938"/><path d="M160 120h12v160h-12z" fill="#e2951a"/>
+      <g class="tapa">
+        <rect x="22" y="86" width="256" height="44" rx="8" fill="#ffe9e4"/><path d="M22 118h256v4a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z" fill="#eda296"/>
+        <path d="M126 86h48v44h-48z" fill="#ffc95e"/>
+        <path d="M150 84C110 84 62 66 72 34S140 42 150 84z" fill="#ffb938"/><path d="M150 84C122 78 88 64 92 48s42 8 58 36z" fill="#c87c0c"/>
+        <path d="M150 84c40 0 88-18 78-50S160 42 150 84z" fill="#ffb938"/><path d="M150 84c28-6 62-20 58-36s-42 8-58 36z" fill="#c87c0c"/>
+        <rect x="134" y="66" width="32" height="28" rx="11" fill="#ffd27a"/>
+      </g>
+    </g>
+  </svg>
+  <span class="toca">Toca para abrir</span>
+</button>
+
+<main>
+  <section id="tele" aria-label="Música">
+    <p id="aviso" role="status" hidden>¿No suena? Toca el ▶ de la tele y sube el volumen</p>
+    <div class="mueble">
+      <div class="pantalla"><div id="yt"></div></div>
+      <p>José Feliciano, «Feliz Navidad»</p>
+    </div>
+  </section>
+
+  <section id="analisis">
+    <div id="dato" aria-live="polite"></div>
+    <svg id="medidor" viewBox="0 0 300 170" aria-hidden="true">
+      <g fill="none" stroke-width="30"><path d="M35 150A115 115 0 0 1 92 50" stroke="#3fb5a8"/><path d="M92 50A115 115 0 0 1 208 50" stroke="#ffb938"/><path d="M208 50A115 115 0 0 1 265 150" stroke="#ff5a4d"/></g>
+      <g id="aguja"><path d="M143 150L150 50l7 100z" fill="#fff"/></g><circle cx="150" cy="150" r="15" fill="#fff"/>
+    </svg>
+    <div id="porcentaje" class="grande">0 %</div>
+  </section>
+
+  <div id="final" class="solo3">
+    <header id="titular"><h1 tabindex="-1">¡Te vas al spa!</h1><p>Luxury Head Spa: 90 minutos solo para ti</p></header>
+    <svg id="dibujo" viewBox="0 0 400 400" role="img" aria-label="Mamá con pepinos en los ojos mientras le masajean la cabeza llena de espuma. Encima tiene un gato con una toalla en la cabeza.">
+      <defs><clipPath id="marco"><path d="M0 0h400v400H0z"/></clipPath></defs>
+      <g clip-path="url(#marco)">
+        <path d="M0 0h400v400H0z" fill="#e88a2e"/>
+        <path d="M18 0h108v210H18zM146 0h108v210H146zM274 0h108v210H274z" fill="#ffc663"/>
+        <path d="M18 66h364M18 138h364M72 0v210M200 0v210M328 0v210" stroke="#e88a2e" stroke-width="6"/>
+        <path d="M0 210h400v190H0z" fill="#a8431f"/>
+        <path d="M64 400V262c0-40 60-60 136-60s136 20 136 60v138z" fill="#5c1a12"/>
+        <!-- cuerpo -->
+        <path d="M78 400c0-78 46-120 122-120s122 42 122 120z" fill="#ffe9e4"/>
+        <path d="M262 294c38 20 60 54 60 106h-46c2-40-2-76-14-106z" fill="#f0bdb2"/>
+        <path d="M172 250h56v38c-12 22-44 22-56 0z" fill="#d98f68"/>
+        <path d="M160 281l40 48 40-48 20 8-60 76-60-76z" fill="#6b0f22"/>
+        <!-- cabeza -->
+        <g id="cabeza">
+          <path d="M132 150c-14 60-6 96 10 112h116c16-16 24-52 10-112z" fill="#5b2c1a"/>
+          <ellipse cx="200" cy="196" rx="62" ry="70" fill="#f7bd98"/>
+          <path d="M236 139c36 30 34 100-8 121 14-34 18-82 8-121z" fill="#e59f78"/>
+          <circle cx="158" cy="222" r="12" fill="#ff8f86"/><circle cx="242" cy="222" r="12" fill="#f67f76"/>
+          <path d="M196 200c-8 14-6 20 6 19" fill="none" stroke="#bd6f4c" stroke-width="4" stroke-linecap="round"/>
+          <path d="M172 230c14 24 42 24 56 0z" fill="#8f1c2f"/><path d="M186 243c8-6 20-6 28 0-8 6-20 6-28 0z" fill="#ff8f86"/>
+          <g id="pepinos"><g id="pepino"><circle cx="174" cy="186" r="20" fill="#3c8f45"/><circle cx="174" cy="186" r="16" fill="#d3efab"/><g fill="#8fc46a"><ellipse cx="174" cy="178" rx="2" ry="4"/><ellipse cx="174" cy="194" rx="2" ry="4"/><ellipse cx="166" cy="186" rx="4" ry="2"/><ellipse cx="182" cy="186" rx="4" ry="2"/></g></g><use href="#pepino" x="52"/></g>
+          <g fill="#e2eef5"><circle cx="138" cy="140" r="27"/><circle cx="262" cy="140" r="27"/><circle cx="200" cy="112" r="50"/></g>
+          <g fill="#fff"><circle cx="148" cy="120" r="30"/><circle cx="178" cy="94" r="33"/><circle cx="218" cy="90" r="32"/><circle cx="250" cy="116" r="29"/><circle cx="200" cy="126" r="26"/><circle cx="166" cy="136" r="21"/><circle cx="234" cy="136" r="21"/><circle cx="200" cy="62" r="19"/><circle cx="208" cy="42" r="11"/></g>
+          <g fill="none" stroke="#cfe0ea" stroke-width="4" stroke-linecap="round"><path d="M160 100q10-16 26-12M212 76q16-4 24 10M188 130q10 10 22 2"/></g>
+        </g>
+        <!-- arco de agua -->
+        <g id="agua" fill="none" stroke="#bdeaf5" stroke-width="4" stroke-linecap="round"><path d="M112 78v120M132 52v60M268 52v60M288 78v120M168 30v34M234 30v34"/></g>
+        <path d="M76 262V140C76 60 130 22 200 22s124 38 124 118v122" fill="none" stroke="#b5711a" stroke-width="13"/>
+        <path d="M74 262V140C74 58 130 19 200 19" fill="none" stroke="#ffdc8a" stroke-width="5"/>
+        <!-- manos -->
+        <g class="mano"><path d="M-20 236C20 220 60 176 98 138l26 22C92 204 40 254-20 282z" fill="#1f7a74"/><path d="M92 140c8-20 30-40 46-40 10 0 10 10 2 14 14-4 26 0 24 8s-12 8-18 10c10 2 12 14 0 16-10 14-24 20-34 16z" fill="#c98259"/></g>
+        <g class="mano d"><path d="M420 236c-40-16-80-60-118-98l-26 22c32 44 84 94 144 122z" fill="#175f5a"/><path d="M308 140c-8-20-30-40-46-40-10 0-10 10-2 14-14-4-26 0-24 8s12 8 18 10c-10 2-12 14 0 16 10 14 24 20 34 16z" fill="#b87149"/></g>
+        <!-- gato -->
+        <path id="cola" d="M268 384c44 4 62-24 46-52" fill="none" stroke="#5d6472" stroke-width="15" stroke-linecap="round"/>
+        <g id="gato">
+          <path d="M118 400c0-40 36-56 82-56s82 16 82 56z" fill="#7c8494"/>
+          <path d="M240 350c28 8 42 24 42 50h-34c2-20 0-36-8-50z" fill="#5d6472"/>
+          <path d="M152 340l-4-36 28 14zM248 340l4-36-28 14z" fill="#7c8494"/>
+          <ellipse cx="200" cy="350" rx="54" ry="40" fill="#8f97a6"/>
+          <path d="M152 326c4-40 92-42 98-2-26 14-70 14-98 2z" fill="#ffd9d1"/><path d="M188 296c22-18 50 0 46 14-12 10-40 4-46-14z" fill="#f5b5aa"/><path d="M152 326c28 12 72 12 98-2l1 9c-28 13-72 13-100 1z" fill="#f0a89c"/>
+          <path d="M166 350q10 9 20 0" fill="none" stroke="#2b2f38" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="225" cy="350" r="14" fill="#3c8f45"/><circle cx="225" cy="350" r="11" fill="#d3efab"/><g fill="#8fc46a"><circle cx="225" cy="345" r="2"/><circle cx="221" cy="353" r="2"/><circle cx="229" cy="353" r="2"/></g>
+          <path d="M195 360h10l-5 6z" fill="#ff8f86"/><path d="M188 368q6 7 12 0 6 7 12 0M150 362l-26-4M150 369l-26 5M250 362l26-4M250 369l26 5" fill="none" stroke="#2b2f38" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g fill="#fff" fill-opacity=".85"><circle class="pompa" cx="54" cy="150" r="9"/><circle class="pompa" style="animation-delay:-1.4s" cx="338" cy="130" r="12"/><circle class="pompa" style="animation-delay:-2.6s" cx="300" cy="200" r="7"/><circle class="pompa" style="animation-delay:-3.3s" cx="96" cy="210" r="6"/></g>
+        <g fill="#fff" font-family="Lilita One,sans-serif"><text class="zz" x="292" y="330" font-size="26">z</text><text class="zz" style="animation-delay:-1.6s" x="306" y="316" font-size="34">z</text></g>
+      </g>
+    </svg>
+    <section id="mensaje"><h2>¡Feliz Navidad, mamá!</h2><p>Te queremos mucho.<br>Paula y Quique</p></section>
+  </div>
+
+  <section id="plan" class="solo3">
+    <h2>Lo que te espera</h2>
+    <ul><li>Masaje en la cabeza, del cuero cabelludo hasta el busto</li><li>Chorritos de agua por el pelo</li><li>Masaje por todo el cuerpo</li><li>Limpieza facial</li><li>Una bebida y el pelo seco antes de salir</li></ul>
+  </section>
+
+  <section id="cita" class="solo3">
+    <h2>Elige tu día</h2>
+    <p>Japanese Head Spa Valencia<br>Avda. de Blasco Ibáñez, 168</p>
+    <p>De lunes a sábado, de 10:00 a 15:00 y de 16:00 a 21:00. Tienes hasta el 16 de diciembre de 2027.</p>
+    <a class="boton" href="https://wa.me/34644145059?text=Hola%2C%20me%20han%20regalado%20un%20Luxury%20Head%20Spa%20y%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+    <p>Te pedirán el código del vale. Te lo mandamos nosotros aparte.</p>
+  </section>
+
+  <section id="vale" class="solo3">
+    <div class="ticket"><h2>Vale por 90 minutos sin llamadas de tus hijos</h2><p>Incluye no preguntarte dónde está nada ni qué hay de comer.</p><p class="firma">Paula y Quique</p></div>
+  </section>
+  <button id="otra" class="solo3" type="button">Abrirlo otra vez</button>
+</main>
+
+<script>
+{
+const VIDEO='N8NcQzMQN_U', $=s=>document.querySelector(s), b=document.body;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+let tele=null, lista=false, quiere=false, abierto=false;
+
+/* Música: vídeo oficial de YouTube. Arranca con el toque del regalo. */
+window.onYouTubeIframeAPIReady=()=>{
+  tele=new YT.Player('yt',{videoId:VIDEO,width:'100%',height:'100%',
+    playerVars:{playsinline:1,rel:0,loop:1,playlist:VIDEO},
+    events:{
+      onReady:()=>{lista=true;if(quiere)suena()},
+      onStateChange:e=>{if(e.data===1){$('#aviso').hidden=true;b.classList.remove('muda')}},
+      onError:()=>{$('#aviso').innerHTML='La tele no va. <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+VIDEO+'">Pon la canción en YouTube</a>';$('#aviso').hidden=false}
+    }});
+};
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
+function suena(){quiere=true;if(lista){tele.unMute();tele.setVolume(100);tele.playVideo()}}
+
+/* Estresómetro: [texto, dato, porcentaje] */
+const DATOS=[
+  ['Veces que has dicho «coge una chaqueta»','14.302',38],
+  ['Veces que te hemos hecho caso','3',71],
+  ['Causa del estrés','2 hijos',140],
+  ['Nombres de los culpables','Paula y Quique',340]
+];
+function marca(p){$('#porcentaje').textContent=p+' %';$('#aguja').style.transform='rotate('+(Math.min(p,108)*1.8-90)+'deg)'}
+function escena(n){b.classList.remove('s1','s2','s3','alarma');b.classList.add('s'+n);$('#regalo').hidden=n!==1;scrollTo(0,0)}
+
+async function abrir(){
+  if(abierto)return;abierto=true;
+  suena();
+  b.classList.add('abriendo');
+  await espera(750);
+  $('#dato').innerHTML='<b>Midiendo el estrés de mamá</b>';marca(0);escena(2);b.classList.remove('abriendo');
+  setTimeout(()=>{if(b.classList.contains('muda'))$('#aviso').hidden=false},2500);
+  await espera(2200);
+  for(const [t,d,p] of DATOS){
+    $('#dato').innerHTML=`<span>${t}</span><b>${d}</b>`;
+    marca(p);await espera(2700);
+  }
+  if(!quieto)b.classList.add('alarma');
+  await espera(900);
+  escena(3);$('#titular h1').focus({preventScroll:true});fiesta();
+}
+$('#regalo').onclick=abrir;
+$('#otra').onclick=()=>{if(lista){tele.pauseVideo();tele.seekTo(0,true)}b.classList.add('muda');$('#aviso').hidden=true;abierto=false;escena(1);$('#regalo').focus()};
+
+/* Confeti */
+function fiesta(){
+  if(quieto)return;
+  const c=$('#confeti'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight;
+  const col=['#ffb938','#ffd9d1','#3fb5a8','#ff5a4d','#ffffff'];
+  const ps=Array.from({length:170},(_,i)=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*W/28,vy:-Math.random()*H/45-4,g:.22+Math.random()*.12,s:6+Math.random()*8,a:Math.random()*6,c:col[i%5]}));
+  let t=0;
+  (function pinta(){
+    x.clearRect(0,0,W,H);
+    for(const p of ps){p.vy=Math.min(p.vy+p.g,5);p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a+=.12;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*Math.abs(Math.cos(p.a))+2);x.restore()}
+    if(++t<420)requestAnimationFrame(pinta);else x.clearRect(0,0,W,H);
+  })();
+}
+}
+</script>
+</body>
+</html>
